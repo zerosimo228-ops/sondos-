@@ -43,3 +43,40 @@ audio.addEventListener('timeupdate',()=>{if(audio.duration)progress.style.width=
 muteBtn.addEventListener('click',()=>{effectsMuted=!effectsMuted;muteBtn.textContent=effectsMuted?'♪ تشغيل الأصوات':'♪ كتم الأصوات';muteBtn.setAttribute('aria-pressed',String(effectsMuted));});
 function tone(kind){if(effectsMuted)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime;o.type='sine';o.frequency.setValueAtTime(kind==='gift'?880:kind==='memory'?660:520,n);o.frequency.exponentialRampToValueAtTime(kind==='gift'?1320:kind==='memory'?880:620,n+.11);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.04,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+.18);o.connect(g);g.connect(ctx.destination);o.start(n);o.stop(n+.19);}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('#musicBtn,#muteBtn'))return;if(e.target.closest('[data-star]'))tone('memory');else if(e.target.closest('#openGift,.gift'))tone('gift');else if(e.target.closest('button'))tone('click');if(navigator.vibrate&&e.target.closest('button,.gift'))navigator.vibrate(12);});
+
+
+// Subtle floating hearts across the journey.
+(function romanticAtmosphere(){
+ const colors=['#ff9fc8','#ffd1e5','#e4c4ff','#ffe0a8'];
+ function makeHeart(){
+   if(document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+   const heart=document.createElement('span');
+   heart.className='floating-heart';
+   heart.textContent=['♡','♥','ღ'][Math.floor(Math.random()*3)];
+   heart.style.setProperty('--left',(4+Math.random()*92)+'vw');
+   heart.style.setProperty('--heart-color',colors[Math.floor(Math.random()*colors.length)]);
+   heart.style.setProperty('--heart-size',(12+Math.random()*17)+'px');
+   heart.style.setProperty('--heart-duration',(9+Math.random()*7)+'s');
+   heart.style.setProperty('--heart-drift',(-35+Math.random()*70)+'px');
+   document.body.appendChild(heart);
+   setTimeout(()=>heart.remove(),17000);
+ }
+ setInterval(makeHeart,1150);
+})();
+
+// Soft fade between screens, preserving the existing page navigation logic.
+const originalShowScreen = show;
+show = function(id){
+ const current=document.querySelector('.screen.active');
+ if(!current || current.id===id){originalShowScreen(id);return;}
+ current.style.transition='opacity .28s ease, filter .28s ease, transform .28s ease';
+ current.style.opacity='0';
+ current.style.filter='blur(4px)';
+ current.style.transform='translateY(-8px) scale(.995)';
+ setTimeout(()=>{
+   current.style.opacity='';
+   current.style.filter='';
+   current.style.transform='';
+   originalShowScreen(id);
+ },230);
+};
