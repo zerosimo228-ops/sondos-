@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b20">
+<title>For Sundus ✦</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="global-bar" id="globalBar" aria-label="Music and memory counter">
+  <div class="global-brand english">SONDOS ✦ MEMORIES</div>
+  <div class="global-controls">
+    <div class="music-controls">
+      <button id="musicBtn" class="control-btn" type="button">▶ تشغيل الموسيقى</button>
+      <button id="muteBtn" class="control-btn" type="button" aria-pressed="false">♪ كتم الأصوات</button>
+      <span class="track-name">Our Song · music.mp3</span>
+    </div>
+    <div class="progress-wrap"><span id="musicProgress"></span></div>
+    <div class="global-counter" id="globalCounter"></div>
+  </div>
+</div>
+<audio id="backgroundMusic" src="music.mp3" preload="metadata" loop></audio>
+
+<section id="login" class="screen active center">
+ <div class="wrap center" style="display:flex;align-items:center;justify-content:center;min-height:90vh">
+  <div class="glass loginbox">
+   <div class="eyebrow english">A LITTLE PLACE MADE FOR YOU</div>
+   <h1 class="english hello">Welcome Sondos <span>✦</span></h1>
+   <p class="sub">A little journey through some beautiful memories 💗</p>
+   <div style="margin:25px auto 10px"><input id="password" class="field" type="password" inputmode="numeric" placeholder="Enter password" autocomplete="off"></div>
+   <button class="showpass" id="showPass">إظهار الباسورد</button>
+   <div class="revealed" id="revealed"></div>
+   <div class="error" id="loginError"></div>
+   <button class="btn" id="loginBtn">دخول ✨</button>
+   <div class="footer">Made with care · just for Sondos</div>
+  </div>
+ </div>
+</section>
+
+<section id="home" class="screen">
+ <div class="wrap">
+  
+  <div class="glass card center" style="max-width:760px;margin:7vh auto 0">
+   <div class="eyebrow english">OUR LITTLE UNIVERSE</div>
+   <h1 class="english" style="color:#f2d8ad">A Story Made Of Memories</h1>
+   <p class="sub">كل حكاية حلوة بتبدأ بتفصيلة صغيرة... ودي شوية تفاصيل حبيت أجمعهالك 💗</p>
+   <div style="margin:28px 0"><div class="eyebrow">رحلتنا تبدأ من هنا</div></div>
+   <button class="btn" id="startBtn">يلا نبدأ ✨</button>
+  </div>
+ </div>
+</section>
+
+<section id="dates" class="screen">
+ <div class="wrap">
+  
+  <div class="pagehead"><div class="english">FOUR LITTLE DATES</div><h2>تواريخ ليها حكاية 📅</h2><div class="divider"></div><p class="sub">في أيام بتعدّي، وفي أيام بتفضل علامة حلوة في الذاكرة.</p></div>
+  <div class="grid">
+   <article class="glass memory"><div class="date">03/03/2009</div><p>في اليوم ده اتولدت إنسانة وجودها بقى جزء مميز من حكايتي، كل سنة وإنتِ طيبة يا سندس ❤️</p></article>
+   <article class="glass memory"><div class="date">18/06/2025</div><p>أول كلام كان بينا، كان يوم حلو لما اتكلمتي فيه 💗</p></article>
+   <article class="glass memory"><div class="date">03/08/2025</div><p>أول لقاء بينا كان من أفضل الأيام اللي عدّت عليّا، يوم شوفت فيه وشك الحلو ده 🥹</p></article>
+   <article class="glass memory"><div class="date">22/08/2025</div><p>اليوم اللي اعترفت فيه بمشاعري وإنتِ كمان بادلتيني فيها ❤️</p></article>
+  </div>
+  <div class="note">لسه مخلصناش... لسه بدري 😂</div>
+  <div class="navrow"><button class="btn" data-next="photos">اضغطي هنا ✨</button></div>
+ </div>
+</section>
+
+<section id="photos" class="screen">
+ <div class="wrap">
+  
+  <div class="pagehead"><div class="english">LITTLE MOMENTS</div><h2>تفاصيل بحبها فيكي 📸</h2><div class="divider"></div><p class="sub">هنا هنضيف صورك بعدين، وكل صورة ليها مكانها.</p></div>
+  <div class="photo-grid">
+    <div class="photo-slot"><img src="sondos.jpg" alt="Sondos photo 1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="photo-placeholder">✧<small>sondos.jpg</small></span></div>
+    <div class="photo-slot"><img src="sondos2.jpg" alt="Sondos photo 2" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="photo-placeholder">♡<small>sondos2.jpg</small></span></div>
+    <div class="photo-slot"><img src="sondos3.jpg" alt="Sondos photo 3" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="photo-placeholder">✦<small>sondos3.jpg</small></span></div>
+   </div>
+   <div class="glass card letter">
+   <span class="line">عارفة يا سندس؟ 🥹💗</span>
+   <span class="line">من يوم ما دخلتي حياتي وأنا بقيت مبسوط أوي، وبقيت بحس إن اليوم أحلى لمجرد إنك موجودة فيه، والفرحة بقت ليها طعم تاني لما تكوني جنبي 🫂✨</span>
+   <span class="line">وعايز أقولك إن مهما عدّت الأيام والسنين عمري ما هنسى وجودك ولا تفاصيلك ولا أي لحظة حلوة جمعتنا 🥰</span>
+   <span class="line">وهقولك مرة تانية زي ما قلتلك قبل كده، محدش هيعرف ياخدك مني حتى لو ودوكي الصين هروح وراكي 😂✈️❤️ لأنك كل حاجة بالنسبالي، فاهمة ولا لأ يا سندس؟ 💗</span>
+  </div>
+  <div class="note">مستعجلة ليه؟ 😂</div>
+  <div class="navrow"><button class="btn" data-next="stars">اضغطي هنا ✨</button></div>
+ </div>
+</section>
+
+<section id="stars" class="screen">
+ <div class="wrap">
+  
+  <div class="pagehead"><div class="english">FIVE STARS, FIVE MEMORIES</div><h2>نجوم من حكايتنا ⭐</h2><div class="divider"></div><p class="sub">اختاري نجمة... يمكن تفتكري معاها حكاية من اللي بنحبها.</p></div>
+  <div class="starfield">
+   <button class="star" data-star="0" aria-label="الذكرى الأولى">✦</button><button class="star" data-star="1" aria-label="الذكرى الثانية">✧</button><button class="star" data-star="2" aria-label="الذكرى الثالثة">✦</button><button class="star" data-star="3" aria-label="الذكرى الرابعة">✧</button><button class="star" data-star="4" aria-label="الذكرى الخامسة">✦</button>
+  </div>
+  <div class="note">خلاص خلاص قربنا نخلص 😂</div>
+  <div class="navrow"><button class="btn" data-next="word">اضغطي هنا ✨</button></div>
+ </div>
+</section>
+
+<section id="word" class="screen">
+ <div class="wrap">
+  
+  <div class="glass card center" style="max-width:780px;margin:7vh auto 0">
+   <div class="eyebrow english">SOME THINGS ARE BEYOND WORDS</div>
+   <h2 class="keyword">«مش كل الكلام بيتقال، وفيه حاجات مهما حاولت أوصفها مش هتوفيها حقها.»</h2>
+   <div class="divider"></div>
+   <div class="poem">يا مَنْ سَكَنْتِ الْقَلْبَ دُونَ اسْتِئْذَانِ<br>وَتَرَكْتِ فِي رُوحِي جَمِيلَ أَمَانِي<br><br>مَهْمَا كَتَبْتُ مِنَ الْحُرُوفِ فَإِنَّهَا<br>تَبْقَى أَقَلَّ مِنَ الْمَشَاعِرِ فِي كِيَانِي<br><br>فَالصَّمْتُ أَحْيَانًا يُفَسِّرُ لَوْعَةً<br>عَجَزَ الْكَلَامُ عَنِ الْبَوْحِ بِمَا أُعَانِي<br><br>وَإِذَا سَأَلْتِ الْقَلْبَ عَنْكِ تَكَلَّمَتْ<br>نَبَضَاتُهُ وَتَعَثَّرَتْ أَلْسَانِي<br><br>فَلَكِ مِنَ الذِّكْرَى مَقَامٌ ثَابِتٌ<br>لَا تَمْحُهُ أَيَّامُنَا وَزَمَانِي ❤️</div>
+   <p class="sub" style="margin-top:25px">خلاص خلصنا؟ لسه فيه حاجة صغيرة... ✨</p>
+   <div class="navrow"><button class="btn" data-next="final">اضغطي هنا 🎁</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="final" class="screen center">
+ <div class="wrap">
+  
+  <div class="pagehead"><div class="english">A LITTLE SURPRISE FOR YOU</div><h2>وصلتي لآخر صفحة 🎀</h2><p class="sub">بس قبل ما تمشي... فيه هدية صغيرة مستنياكي.</p></div>
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="افتحي الهدية"><div class="gift-lid"></div><div class="gift-base"></div><div class="ribbon"></div><div class="bow"></div></div>
+  <button class="btn" id="openGift">افتحي الهدية 💝</button>
+  <div class="finalmessage glass card" id="finalMessage" style="max-width:760px;margin:28px auto 0">
+   <div style="font-size:2rem">💗 ✨ 💗</div>
+   <p>وصلتي لآخر صفحة، بس مش معنى كده إن كل الذكريات خلصت... يمكن دي مجرد نهاية جولة صغيرة وسط حكايات كتير تستاهل تفضل عايشة في الذاكرة. أتمنى تكوني ابتسمتي وإنتِ بتتصفحي كل صفحة، زي ما كانت كل ذكرى سبب في ابتسامة وقتها. 💗</p>
+   <div class="franco">Enti el 7ob elly sakn ro7y, w el nabd elly bey7ky esmek. ❤️</div>
+   <div class="navrow"><button class="btn ghost" id="replay">Replay Our Memories ↺</button></div>
+  </div>
+ </div>
+</section>
+
+<div class="modal" id="memoryModal"><div class="modalbox glass"><button class="close" id="closeModal">×</button><div class="card"><div class="eyebrow english" id="modalDate">A MEMORY</div><h2 id="modalTitle" style="color:var(--gold);margin-top:10px"></h2><p id="modalText" style="margin:0"></p></div></div></div>
+<script src="script.js" defer></script>
+</body></html>
